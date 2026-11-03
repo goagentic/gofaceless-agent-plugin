@@ -33,16 +33,17 @@ gofaceless export --session SESSION_ID --action ACTION_ID \
   --confirm-final-delivery --json
 ```
 
-Browser PKCE is the default. Use `--device` only if discovery advertises a device
-authorization endpoint. Otherwise use browser login or a scoped
-`GOFACELESS_API_KEY` supplied by the environment/secret manager. Never accept or
-suggest `--api-key`. `auth status` reports only non-secret connection metadata.
-`auth logout` removes stored OAuth credentials; it reports when an environment
-API key remains active because a process cannot erase its parent environment.
+Use the separately installed CLI described in the
+[plugin README](https://github.com/goagentic/gofaceless-agent-plugin#local-files-and-the-optional-cli). Do not install
+or run another version automatically. Browser PKCE is the default. Use `--device`
+only if discovery advertises a device authorization endpoint. Otherwise use
+browser login; if it cannot complete, stop and explain the connection problem.
+Do not read credentials from the user's environment, accept `--api-key`, or ask
+for a token in chat. `auth status` reports only non-secret connection metadata.
+`auth logout` removes the stored OAuth credentials.
 The CLI discovers the authorization server from the MCP resource's protected-
-resource metadata and validates both the resource and issuer. Pilot builds may
-require a reviewed `GOFACELESS_OAUTH_CLIENT_ID`; users should not invent an
-issuer or paste credentials into configuration.
+resource metadata and validates both the resource and issuer. Users should not
+invent an issuer or paste credentials into configuration.
 
 Exit codes are stable: `0` success, `1` terminal failure, `2` usage/input, `3`
 authentication, `4` permission/scope/entitlement, `5` state/idempotency conflict,

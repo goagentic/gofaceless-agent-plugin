@@ -38,3 +38,25 @@ Platform submission portal:
 The official preparation and portal fields are documented in OpenAI's
 [plugin submission guide](https://developers.openai.com/codex/submit-plugins)
 and [Apps SDK submission guide](https://developers.openai.com/apps-sdk/deploy/submission).
+
+## Templates in the app
+
+The app offers ready-made templates (`list_video_templates`,
+`prepare_template_video`, `start_template_video`, `get_template_preview`, `show_video`,
+`get_template_video`) beside chat sessions. Before submitting:
+
+1. Set `CONNECTOR_TEMPLATE_SLUGS` on the API to the templates whose footage and
+   music GoFaceless owns or has licensed (empty offers all of them). Review only
+   accepts owned or licensed IP.
+2. Confirm `GOFACELESS_MCP_MEDIA_ORIGINS` on the MCP service includes the
+   Supabase storage origin, or the template card cannot show posters,
+   previews, or videos.
+3. Every organization gets three free preview stills (`template_previews.py`).
+   Nothing in the app sells or promotes plans: an account without the
+   template is pointed to its template page on GoFaceless, and errors link only
+   to `/pricing`.
+4. Funnel events in PostHog: `connector_templates_listed`,
+   `connector_template_photo_imported`, `connector_template_quoted`,
+   `connector_template_preview_started`, `connector_template_preview_read`,
+   `connector_template_video_started`, `connector_template_video_read`, then
+   `template_handoff_landed` on the site.

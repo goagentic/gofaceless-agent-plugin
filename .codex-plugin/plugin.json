@@ -1,7 +1,7 @@
 {
   "name": "gofaceless",
-  "version": "0.1.0",
-  "description": "Create, inspect, and refine durable GoFaceless video sessions from AI agents including Codex, ChatGPT, and Grok Bot.",
+  "version": "0.3.1",
+  "description": "Put yourself into trending video templates from one photo, or create and refine short faceless videos, from Codex, Claude Code, ChatGPT, and Grok Bot.",
   "author": {
     "name": "GoFaceless",
     "email": "support@goagentic.com",
@@ -10,25 +10,41 @@
   "homepage": "https://gofaceless.ai",
   "repository": "https://github.com/goagentic/gofaceless-agent-plugin",
   "license": "MIT",
-  "keywords": ["video", "creator", "mcp", "automation"],
+  "keywords": [
+    "video",
+    "video templates",
+    "creator",
+    "mcp",
+    "automation"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "GoFaceless",
-    "shortDescription": "Create and refine videos with GoFaceless",
-    "longDescription": "Plan, generate, inspect, revise, approve, preview, and recover the same durable GoFaceless video session from an AI conversation or the companion CLI.",
-    "developerName": "GoFaceless",
+    "shortDescription": "Put yourself in video trends",
+    "longDescription": "Turn one photo into a short video: put yourself into trending templates like Hotel Lobby, Couture Crowns, Fan Fits, and NDA Glow Up, see a preview of you in it, then make the full video. Or create and refine faceless videos, UGC-style ads, and explainers from an idea, in the same GoFaceless account.",
+    "developerName": "Franck Nijimbere",
     "category": "Creativity",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "websiteURL": "https://gofaceless.ai",
+    "supportURL": "https://gofaceless.ai/support",
     "privacyPolicyURL": "https://gofaceless.ai/privacy",
     "termsOfServiceURL": "https://gofaceless.ai/terms",
     "brandColor": "#CB5C3B",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "defaultPrompt": [
-      "Create a supervised GoFaceless video and show me the plan before generation.",
-      "Review my latest GoFaceless video and improve only the weakest scene.",
-      "Continue a GoFaceless session and explain its next safe action."
+      "Put me in the Hotel Lobby video with this photo.",
+      "Show me GoFaceless templates.",
+      "Make a 30-second faceless video about saving money."
+    ],
+    "screenshots": [
+      "./assets/screenshot-1.png",
+      "./assets/screenshot-2.png",
+      "./assets/screenshot-3.png"
     ]
   },
   "mcpServers": "./.mcp.json"

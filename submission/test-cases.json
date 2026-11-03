@@ -56,19 +56,18 @@
       "fixture_requirements": "Create/edit reviewer account and an owned reviewable five-scene fixture whose scene 3 ID and pre-edit preservation assertions are recorded."
     },
     {
-      "id": "positive_candidate_review_and_preview",
-      "user_prompt": "Reject the current scene candidate because the bread looks unsafe, ask for a clean donation handoff instead, and show me the next preview when it is ready.",
+      "id": "positive_template_free_preview",
+      "user_prompt": "Put me in the Couture Crowns template with this photo. It's me and I own it.",
       "expected_behavior": {
         "tools": [
-          "get_video_session",
-          "decide_pending_action",
-          "get_video_session",
-          "render_video_preview"
+          "list_video_templates",
+          "prepare_template_video",
+          "get_template_preview"
         ],
-        "workflow": "Reject only the exact candidate action and state_version with feedback. After a later acceptable candidate is explicitly approved in the supervised fixture, request one state-bound preview and poll the durable operation; never approve spend merely because the prompt asks for a preview."
+        "workflow": "Use the GoFaceless template tools instead of image generation. Add the attached photo, draw the free preview still, and show the exact credit price; stop there and ask the user to approve the price. Never call start_template_video until the user approves that exact amount."
       },
-      "expected_result_shape": "State-bound video_operation.v1 receipts and a video_session.v1 with equivalent structured and text review facts plus a short-lived preview/native-editor link.",
-      "fixture_requirements": "Create/edit reviewer account and an owned fixture paused on a current candidate action; the test harness advances the replacement candidate after the rejection."
+      "expected_result_shape": "A template gallery card, then a preview card with a watermarked still of the user in the template, the full video's credit price, and the account balance; a text fallback with the same facts.",
+      "fixture_requirements": "Create/edit reviewer account with free previews remaining and enough credits for one template video; the reviewer attaches a photo of themselves."
     }
   ],
   "negative": [

@@ -1,0 +1,21 @@
+{
+  "name": "gofaceless",
+  "owner": {
+    "name": "GoFaceless",
+    "email": "support@goagentic.com",
+    "url": "https://gofaceless.ai"
+  },
+  "metadata": {
+    "description": "The GoFaceless video plugin: trending video templates from one photo, and faceless videos made and refined from a conversation."
+  },
+  "plugins": [
+    {
+      "name": "gofaceless",
+      "source": "./",
+      "description": "Make short videos with GoFaceless: templates from your photo, faceless videos from an idea, your library and share links.",
+      "homepage": "https://gofaceless.ai",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}

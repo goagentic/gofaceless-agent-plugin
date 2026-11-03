@@ -1,0 +1,21 @@
+{
+  "name": "gofaceless",
+  "version": "0.3.1",
+  "description": "Make short videos with GoFaceless: put yourself into video templates from one photo, or create and refine faceless videos, ads, and explainers. Review the credit quote before generation.",
+  "author": {
+    "name": "GoFaceless",
+    "email": "support@goagentic.com",
+    "url": "https://gofaceless.ai"
+  },
+  "homepage": "https://gofaceless.ai",
+  "repository": "https://github.com/goagentic/gofaceless-agent-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://gofaceless.ai/privacy",
+  "keywords": [
+    "video",
+    "video templates",
+    "faceless video",
+    "creator",
+    "mcp"
+  ]
+}
