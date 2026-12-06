@@ -56,9 +56,14 @@ does not, run `codex mcp login gofaceless`.
 ### Claude directory and other hosts
 
 The commands above install directly from this public repository; they do not
-require a directory listing. The full bundle is prepared for Claude directory
-submission. Availability in a host's reviewed directory is separate from this
-repository release.
+require a directory listing. Claude web users can add the remote MCP endpoint
+as a custom connector. Neither installation route establishes an Anthropic
+directory listing.
+
+As checked on November 19, 2026, Anthropic's [Software Directory Policy, section 4](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
+excludes AI video and audio generation software without express written permission.
+This includes plugins. No written GoFaceless exception is recorded here; verify
+the current policy and any exception before seeking directory review.
 
 When prompted, connect your GoFaceless account through OAuth. Never paste an
 API key or access token into an agent conversation. The bundle's MCP connection is:

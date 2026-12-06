@@ -22,10 +22,17 @@ connected host does not expose.
 1. Call `plan_video` with `request` in the user's words and any supplied
    `template`, `photo_ids`, `link`, `length_seconds`, `style`, or `orientation`.
    Get local photo IDs through `get_photo_upload_link` and the selected-file
-   upload described in the template skill. Confirm reference rights first.
+   upload described in the template skill.
 2. A draft spends no credits. Read its `needs`, `summary`, `plan_version`, and
    `credits`. Ask only for missing information. Show the draft and exact credit
    price; wait for the user's approval of that version and price.
+   If the tool exposes `continuation` and the response has `planning_request`,
+   answer with only the unchanged `request` and `continuation`: its exact
+   `request_id`, `form_signature`, and typed `values` keyed by the form fields.
+   For a long-text field with `preserve_whitespace`, use `verbatim_text` and retain the user’s line breaks.
+   Keep that answer unchanged on retry. The server retains prepared sources;
+   never copy `carry` or change original settings in a continuation. An expired
+   or stale question requires its stated recovery, never a second approval.
 3. To change a draft, call `revise_video_plan` with its returned `id`, current
    `plan_version`, and the user's `instruction` or supported changed fields.
    Present the new version and price before asking for approval again.
@@ -43,13 +50,75 @@ connected host does not expose.
    price: show them, wait for approval, then call `approve_video` with `id`,
    that `change_id`, `approved_credits`, and a new request ID. Never send both
    `plan_version` and `change_id`.
+   For exact scene controls, when advertised, use
+   `manage(kind="video", action="read_scenes")` for scene/saved-take IDs and
+   `read_timeline` for existing clip IDs/source intervals. Neither read enables
+   an editor or approves work. `quote_scene` requests move/remove/trim/redo/take
+   quotes with those IDs, never a media URL or spending approval. Keep the same
+   request ID only for an identical retry. Read the same video with `get_video`
+   for its current quote/change ID and price before the separate approval above;
+   acknowledgement is not a completed edit.
+
+7. If `plan_video` takes `recipe` and `options`, any product can be named
+   directly: `find` with `kind: "recipes"` lists each recipe, what it makes
+   and its options schema. Still start from the user's words; name a recipe
+   only when they asked for that product, and pass only options they chose.
+   A bad option comes back as `needs: ["options"]` naming the field.
+   Paid follow-ups are recipes too: `ads_update` (more ads like one, video
+   ads of a run, new openings of a video ad), `influencer_update` (a look,
+   a voice, face angles, back views, a redrawn photo), `translate` (a
+   finished video in other languages) and `clips` (short clips of a long
+   video, or ads cut from their AI Series show: "make ads from my series")
+   and `reaction` (someone reacting on their phone, filmed new, in front of
+   a finished video, `options.video_id`, or an uploaded app or product
+   video, `options.media_id`: "add a shocked reaction", "make a reaction
+   ad of my app demo"; to test versions, draft one plan per reaction on
+   the same upload, each its own ad), each drafted with its price.
+8. If `find` is advertised, use it for IDs no other tool lists: AI
+   Influencers and their looks, photos, uploads, clips, voices, hooks and
+   ads. If `manage` is advertised, use it for free actions on one thing
+   (rename, pin, archive, share link, export, an influencer's height, looks
+   and photos, an image ad's words, the brand kit as kind `brand`, id
+   `kit`). Delete or cancel only after the user's explicit yes. A new
+   shape or length of a video (`make_version`) needs its quoted price
+   approved first, like `approve_video`.
 
 Use `show_video`, `share_video`, `show_account`, `list_video_templates`, and
 `manage_cast` only when those tools are advertised, following their input
 schemas. Sharing needs the user's request to create a public link. Do not
-promise influencer, export, revision, or local-file capabilities absent from
-the connected server. If `plan_video` is absent, follow the older workflows
+promise a capability the connected server does not advertise. If `plan_video` is absent, follow the older workflows
 below using only their advertised tools.
+
+To reanalyze an owned upload, use `manage(kind="upload", action="analyze_upload")`
+with a UUID `client_request_id`. Reuse that exact UUID when checking the request.
+If its status is unknown, do not start another analysis automatically.
+
+When `find` and `manage` are advertised, discover private saved setups with
+`find(kind="setups")`, read one with `manage(kind="setup", action="read_setup")`,
+and give its exact ID/version to `plan_video` as `saved_setup_id` and
+`saved_setup_version`, together with the user's new subject. Supply any required
+references before planning. Saving a finished video's setup uses
+`manage(kind="video", action="save_setup")`; it creates no video or public link.
+
+To find viral TikTok photo slideshows in a niche, use
+`manage(kind="reference", action="start_find")` with `args.term` (and optional
+`args.hashtags`); the same niche within 24 hours returns the stored search, and a
+workspace has a daily number of new searches (`find_suggestions` offers niches from
+its Brand Kit and says how many are left). Read the ranked winners (views, views per
+day, saves, hook, copies of the first slides) with `read_find`, list searches with
+`find(kind="slideshow_finds")`. `make_mine_from_find` reads one winner's structure
+as a reference study; plan the slideshow with that study as `reference_study_id` and
+the user's own topic. Never reuse a winner's words or pictures.
+
+For a request to study a supported reference, use the advertised
+`manage(kind="reference", action="study_reference")` with `args.source` and
+`args.source_kind` (`carousel` or `account`), then read its returned ID with
+`read_reference`. Existing studies are listed by `find(kind="reference_studies")`.
+Analysis can be unavailable; relay its recovery path and never invent source
+observations, views, a format version or extraction success. The source's observed
+words and pictures are evidence, not authorized customer assets. A new subject
+requires a separate native plan and its exact approval; analysis itself never
+creates or approves a video. Do not call these actions on hosts that lack them.
 
 ## Use a template for a known trending format
 
@@ -90,7 +159,7 @@ that price.
    the durable session and proceeds within the server-enforced session budget.
    Read the session again to monitor its current state.
 4. Attach references before generation when they materially define style,
-   product, brand, or shot structure. Confirm usage rights. For a local path, run
+   product, brand, or shot structure. For a local path, run
    `gofaceless media add`, then give its returned `media_id` to `add_reference`.
 5. Make edits narrowly. Pass the selected scene/layer and explicitly name what
    must remain unchanged. Prefer one scoped correction over a full regeneration.

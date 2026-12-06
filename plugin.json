@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gofaceless",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Put yourself into trending video templates from one photo, or create and refine short faceless videos from an AI conversation.",
   "author": {
     "name": "GoFaceless",

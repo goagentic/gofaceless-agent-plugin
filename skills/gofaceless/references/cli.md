@@ -19,10 +19,10 @@ gofaceless sessions decide --session SESSION_ID --action ACTION_ID \
   --state-version STATE_VERSION --decision approve --decision-id DECISION_ID --json
 gofaceless media add --session SESSION_ID --file PATH \
   --state-version STATE_VERSION --request-id REQUEST_ID \
-  --purpose style_reference --confirm-rights --json
+  --purpose style_reference --json
 printf '%s' "$SIGNED_REFERENCE_URL" | gofaceless media add --session SESSION_ID \
   --url-stdin --state-version STATE_VERSION --request-id REQUEST_ID \
-  --purpose video_reference --confirm-rights --json
+  --purpose video_reference --json
 gofaceless preview render --session SESSION_ID --state-version STATE_VERSION \
   --request-id REQUEST_ID --confirm-render --json
 gofaceless changes undo --session SESSION_ID --state-version STATE_VERSION \
